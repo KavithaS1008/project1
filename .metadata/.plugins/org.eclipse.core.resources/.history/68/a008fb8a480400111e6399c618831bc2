@@ -1,0 +1,21 @@
+package flipkart;
+
+import java.awt.AWTException;
+import java.awt.Robot;
+import java.awt.event.KeyEvent;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Demo {
+public static void main(String[] args) throws AWTException {
+	WebDriver driver = new ChromeDriver();
+	driver.manage().window().maximize();
+	driver.get("https://www.flipkart.com/");
+	driver.findElement(By.name("q")).sendKeys("realme 5g mobile");
+	Robot kk = new Robot();
+	kk.keyPress(KeyEvent.VK_ENTER);
+	kk.keyRelease(KeyEvent.VK_ENTER);
+}
+}

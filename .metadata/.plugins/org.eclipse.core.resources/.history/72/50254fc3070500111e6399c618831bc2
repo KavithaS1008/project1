@@ -1,0 +1,36 @@
+package flipkart;
+
+import java.awt.AWTException;
+import java.awt.Robot;
+import java.awt.event.KeyEvent;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Demo {
+public static void main(String[] args) throws AWTException, InterruptedException {
+	System.setProperty("webdriver.chrome.driver", "C:\\Users\\Kavitha S\\eclipse-workspace\\selenium\\Test sel\\Resource\\chromedriver.exe");
+	WebDriver driver = new ChromeDriver();
+	driver.manage().window().maximize();
+	driver.get("https://www.flipkart.com/");
+	Thread.sleep(2000);
+	driver.findElement(By.name("q")).sendKeys("realme 5g mobile");
+	Robot kk = new Robot();
+	kk.keyPress(KeyEvent.VK_ENTER);
+	kk.keyRelease(KeyEvent.VK_ENTER);
+	List<WebElement> mobileNames = driver.findElements(
+            By.xpath("//div[contains(@'container')]"));
+
+    System.out.println("List of Redmi Mobile Phones:");
+    System.out.println("-----------------------------");
+
+    for (WebElement mobile : mobileNames) {
+        System.out.println(mobile.getText());
+    }
+
+    driver.quit();
+}
+}
